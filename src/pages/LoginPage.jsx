@@ -28,7 +28,7 @@ function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(124,58,237,0.18),_transparent_32%),linear-gradient(180deg,_#050816_0%,_#0c1223_100%)] text-white">
+    <div className="auth-page min-h-screen bg-[radial-gradient(circle_at_top,_rgba(124,58,237,0.18),_transparent_32%),linear-gradient(180deg,_#050816_0%,_#0c1223_100%)] text-white">
       <div className="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-xl rounded-[32px] border border-white/10 bg-slate-950/90 p-10 shadow-glow backdrop-blur-xl">
           <div className="mb-10 text-center">

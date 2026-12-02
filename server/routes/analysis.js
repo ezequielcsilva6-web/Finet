@@ -92,7 +92,7 @@ router.get('/emotional-map', (req, res) => {
       { label: 'Noite', start: 18, end: 24 },
     ]
 
-    const weekdaySpend = weekdays.map((day, index) => ({ day, amount: 0 }))
+    const weekdaySpend = weekdays.map((day) => ({ day, amount: 0 }))
     const periodSpend = periods.map((period) => ({ period: period.label, amount: 0 }))
     const categorySpend = {}
 
@@ -226,10 +226,12 @@ router.get('/survival', (req, res) => {
     const summary = calculateSummary(userId)
     const { balance, monthlyExpenses, recommendedSavings, survivalDays } = summary
     const bufferRecommendation = Math.round((monthlyExpenses * 3) * 100) / 100
-    const runwayDays = monthlyExpenses > 0 ? Math.round((balance / monthlyExpenses) * 30) : 999
+    const runwayDays = monthlyExpenses > 0 ? Math.max(0, Math.round((balance / monthlyExpenses) * 30)) : null
     const emergencyFund = Math.round((monthlyExpenses * 6) * 100) / 100
-    const safeZone = balance >= bufferRecommendation
-    const alert = balance <= 0 ? 'Saldo negativo. Priorize receitas ou corte gastos imediatamente.' : safeZone ? 'Reserva saudável para 3 meses de despesas.' : 'Você ainda não possui colchão de emergência suficiente.'
+    const safeZone = monthlyExpenses > 0 && balance >= bufferRecommendation
+    const alert = monthlyExpenses === 0
+      ? 'Registre despesas para estimar o tamanho da sua reserva de emergência.'
+      : balance <= 0 ? 'Saldo negativo. Priorize receitas ou corte gastos imediatamente.' : safeZone ? 'Reserva saudável para 3 meses de despesas.' : 'Você ainda não possui colchão de emergência suficiente.'
     const actions = [
       'Revise despesas não essenciais',
       'Aumente a contribuição mensal para as reservas',
@@ -240,7 +242,7 @@ router.get('/survival', (req, res) => {
       balance: Math.round(balance * 100) / 100,
       monthlyExpenses: Math.round(monthlyExpenses * 100) / 100,
       bufferRecommendation,
-      runwayDays: Math.max(0, runwayDays),
+      runwayDays,
       emergencyFund,
       safeZone,
       alert,

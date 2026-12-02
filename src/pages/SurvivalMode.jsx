@@ -12,7 +12,7 @@ export default function SurvivalMode() {
       try {
         const response = await fetchSurvival()
         setSurvival(response.data)
-      } catch (err) {
+      } catch {
         setError('Não foi possível carregar o modo sobrevivência. Tente novamente.')
       } finally {
         setLoading(false)
@@ -48,7 +48,7 @@ export default function SurvivalMode() {
             <div className="space-y-4">
               <div className="rounded-3xl border border-white/10 bg-slate-950/70 p-6 glass-card">
                 <p className="text-sm text-slate-400">Dias de runway</p>
-                <h3 className="mt-3 text-3xl font-semibold text-white">{survival.runwayDays}</h3>
+                <h3 className="mt-3 text-3xl font-semibold text-white">{survival.runwayDays ?? 'Sem dados'}</h3>
               </div>
               <div className="rounded-3xl border border-white/10 bg-slate-950/70 p-6 glass-card">
                 <p className="text-sm text-slate-400">Fundo de emergência ideal</p>

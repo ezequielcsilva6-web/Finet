@@ -95,28 +95,151 @@ button:hover {
 
 [data-theme='light'] {
   color-scheme: light;
-  background: #f8fafc;
-  color: #111827;
+  background: #f0fdf4;
+  color: #14532d;
 }
 
 [data-theme='light'] body {
-  background: #f8fafc;
+  background: linear-gradient(180deg, #f8fff9 0%, #ecfdf5 100%);
+  color: #14532d;
 }
 
-[data-theme='light'] .bg-slate-950\/80 {
-  background-color: rgba(248, 250, 252, 0.9);
+[data-theme='light'] .auth-page {
+  background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 55%, #dcfce7 100%);
+  color: #14532d;
 }
 
-[data-theme='light'] .bg-slate-900\/80 {
-  background-color: rgba(248, 250, 252, 0.75);
+[data-theme='light'] .glass-card:hover {
+  box-shadow: 0 24px 56px rgba(22, 163, 74, 0.14);
 }
 
-[data-theme='light'] .text-white {
-  color: #111827;
+[data-theme='light'] :is(
+  [class~='bg-slate-950'],
+  [class~='bg-slate-950/70'],
+  [class~='bg-slate-950/80'],
+  [class~='bg-slate-950/90'],
+  [class~='bg-slate-900/70'],
+  [class~='bg-slate-900/80'],
+  [class~='bg-slate-900/95']
+) {
+  background-color: rgba(255, 255, 255, 0.94) !important;
 }
 
-[data-theme='light'] .border-white\/10 {
-  border-color: rgba(17, 24, 39, 0.1);
+[data-theme='light'] :is(
+  [class~='bg-slate-800'],
+  [class~='bg-slate-800/95'],
+  [class~='bg-slate-700/50']
+) {
+  background-color: #dcfce7 !important;
+}
+
+[data-theme='light'] [class~='bg-white/10'] {
+  background-color: rgba(22, 101, 52, 0.06) !important;
+}
+
+[data-theme='light'] [class~='bg-finet-50'] {
+  background-color: #f0fdf4 !important;
+}
+
+[data-theme='light'] :is(
+  [class~='bg-finet-100'],
+  [class~='bg-finet-200'],
+  [class~='bg-finet-600/10'],
+  [class~='bg-finet-600/15'],
+  [class~='bg-finet-700/10'],
+  [class~='bg-finet-700/15']
+) {
+  background-color: #dcfce7 !important;
+}
+
+[data-theme='light'] :is(
+  [class~='bg-finet-400'],
+  [class~='bg-finet-500'],
+  [class~='bg-finet-600'],
+  [class~='bg-finet-700'],
+  [class~='bg-finet-800'],
+  [class~='bg-finet-900']
+) {
+  background-color: #15803d !important;
+}
+
+[data-theme='light'] :is(
+  [class~='hover:bg-finet-400']:hover,
+  [class~='hover:bg-finet-500']:hover,
+  [class~='hover:bg-finet-600']:hover,
+  [class~='hover:bg-finet-700']:hover
+) {
+  background-color: #166534 !important;
+}
+
+[data-theme='light'] :is(
+  [class~='text-white'],
+  [class~='text-slate-100'],
+  [class~='text-slate-200'],
+  [class~='text-slate-300'],
+  [class~='text-finet-100'],
+  [class~='text-finet-200'],
+  [class~='text-finet-300'],
+  [class~='text-finet-400']
+) {
+  color: #14532d !important;
+}
+
+[data-theme='light'] :is([class~='text-slate-400'], [class~='text-slate-500']) {
+  color: #64748b !important;
+}
+
+[data-theme='light'] :is(
+  [class~='text-finet-500'],
+  [class~='text-finet-600'],
+  [class~='text-finet-700'],
+  [class~='text-finet-800'],
+  [class~='text-finet-900']
+) {
+  color: #166534 !important;
+}
+
+[data-theme='light'] :is([class~='text-emerald-100'], [class~='text-emerald-200']) {
+  color: #166534 !important;
+}
+
+[data-theme='light'] :is([class~='text-red-100'], [class~='text-rose-100'], [class~='text-rose-200']) {
+  color: #9f1239 !important;
+}
+
+[data-theme='light'] :is(
+  [class~='bg-finet-500'][class~='text-white'],
+  [class~='bg-finet-600'][class~='text-white'],
+  [class~='bg-finet-700'][class~='text-white'],
+  [class~='bg-finet-800'][class~='text-white'],
+  [class~='bg-finet-900'][class~='text-white']
+) {
+  color: #ffffff !important;
+}
+
+[data-theme='light'] :is([class~='border-white/5'], [class~='border-white/10'], [class~='border-white/20']) {
+  border-color: rgba(22, 101, 52, 0.14) !important;
+}
+
+[data-theme='light'] :is([class~='border-finet-300/30'], [class~='border-finet-300/40'], [class~='border-finet-500/40']) {
+  border-color: rgba(21, 128, 61, 0.36) !important;
+}
+
+[data-theme='light'] .shadow-glow {
+  box-shadow: 0 20px 70px rgba(22, 163, 74, 0.12);
+}
+
+[data-theme='light'] [class~='ring-finet-500'] {
+  --tw-ring-color: rgba(22, 163, 74, 0.35);
+}
+
+[data-theme='light'] :is(input, select, textarea) {
+  border-color: rgba(22, 101, 52, 0.18);
+  color: #14532d;
+}
+
+[data-theme='light'] input::placeholder {
+  color: #94a3b8;
 }
 
 input,

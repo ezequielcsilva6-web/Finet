@@ -1,7 +1,8 @@
 import jwt from 'jsonwebtoken'
+import process from 'node:process'
 import { getUserById } from '../db.js'
 
-const secret = process.env.JWT_SECRET || 'finet-secret'
+const jwtSecret = () => process.env.JWT_SECRET || 'finet-secret'
 
 export function authenticate(req, res, next) {
   const authHeader = req.headers.authorization
@@ -11,14 +12,14 @@ export function authenticate(req, res, next) {
 
   const token = authHeader.split(' ')[1]
   try {
-    const payload = jwt.verify(token, secret)
+    const payload = jwt.verify(token, jwtSecret())
     const user = getUserById(payload.userId)
     if (!user) {
       return res.status(401).json({ message: 'Usuário não encontrado.' })
     }
     req.user = user
     next()
-  } catch (error) {
+  } catch {
     return res.status(401).json({ message: 'Token inválido.' })
   }
 }
